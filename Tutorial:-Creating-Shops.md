@@ -156,7 +156,7 @@ The trades list defines what the player can buy or trade for in the shop. Like s
 
 
 <details>
-  <summary>All together, the `blacksmith.json` should look like this</summary>
+  <summary>All together, the blacksmith.json should look like this (click to show)</summary>
   
   ```
 {
