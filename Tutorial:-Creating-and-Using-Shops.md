@@ -35,6 +35,7 @@ Inside of `blacksmith.json`, add the following:
   "villager_profession": "toolsmith",
   "entity": "minecraft:cow",
   "block": "#yourtag:opens_blacksmith",
+  "hidden_from_selector": true,
   "stage_required": "blacksmith_unlocked",
   "seasons_required": ["late_spring", "late_summer", "late_autumn", "late_winter"],
   "trades": []
@@ -47,6 +48,7 @@ Inside of `blacksmith.json`, add the following:
 - *`villager_profession` - Villager profession that opens this shop when a player interacts with it. Overrides the villager's default interaction.
 - *`entity` - Entity that will open the Shop when a player right clicks it. Overrides the entities' default interaction.
 - *`block_tag` - Block tag that will open the Shop when a player right clicks a block that has it. Overrides the block's default interaction.
+- *`hidden_from_selector` - Whether the shop will be hidden from the Shop Selector or not
 - *`stage_required` - **Requires KubeJs installed: ** the stage the player must have to show the shop in the shop list (using `/kjs stages add <player> stage_name`
 - *`seasons_required` - **Requires Serene Seasons installed: ** the sub-seasons the shop will appear in the shop list
 - *`stage_override` - **Requires KubeJs installed: ** all other checks (stage, season) will be bypassed if a player has this stage.
