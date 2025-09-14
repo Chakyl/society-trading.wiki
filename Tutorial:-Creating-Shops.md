@@ -113,28 +113,14 @@ Inside of `blacksmith.json`, add the following:
 
 - `shop_id` - ID of the shop. This should match the file name and follow the same conventions as Minecraft IDs.
 - `name` - Shop name Component. It's best to use a translation key instead of just a string so others can make translations.
-- `color` - Hex code for the primary Slime color. This is used in a few places such as Slime Hearts to reduce the amount of textures needed to be created.
 - `texture` - The texture path that is shown on the left hand side of the shop
-- `hat` - Item rendered as a "hat" aka on top of the Slime (by default) that is passed to the Largo.
-- *`hat_scale` - Scale applied to the hat when it is being rendered. This and the below `hat` options allow adjusting of positioning. (Default: 1)
-- *`hat_x_offset` - X offset applied to the hat. (Default: 0)
-- *`hat_y_offset` - Y offset applied to the hat. (Default: -1.0)
-- *`hat_z_offset` - Z offset applied to the hat. (Default: -0.05)
-- `diet` - Component of the foods Slimes eat for players using JEI and Jade (See image). Be as vague or mysterious as you'd like. Like the `name` field, use a translation key!
-  - ![image](https://github.com/user-attachments/assets/9b7d52d8-5a27-48f3-98dc-d04a885b8103)
-- *`foods` - Array of `item` or `tag`s that set which foods the Slime will eat or target.
-- *`favorite_food` - The food item that will make the Slime produce double Plorts when eaten. This food should be included in `foods`!
-- *`entities` - Array of entities that Slime will target, attack, and eat.
-- *`favorite_entity` - The entity that will make the Slime produce double Plorts when eaten. This entity should be included in `entities`!
-- *`hostile_to_entities` - Array of entities that Slime will target, attack, **but not eat**. When a Slime is targeting one of these entities, it will store that entity's UUID in its nbt as `TargetEntity`. When not targeting, it will be set to `""`.
-- *`traits` - Array of Traits in lowecase. A list of currently implemented traits can be found [here](https://github.com/Chakyl/splendid-slimes/wiki/Slime-Traits#currently-implemented).
-- *`innate_effects` - Array of effects that will be infinitely given to the Slime. Does not accept a `duration`.
-- *`emit_effect_particle` - Particle used when a Slime performs negative/positive effects
-- *`positive_emit_effects` - Array of effects that will be emitted in a radius around the Slime when its happiness is high
-- *`negative_emit_effects` - Array of effects that will be emitted in a radius around the Slime when its happiness is low
-- *`positiveCommands` List of commands that will be executed as the Slime when its happiness is high
-- *`negativeCommands` List of commands that will be executed as the Slime when its happiness is low
-- *`attackCommands` List of commands that will be executed every 30 seconds when it is targeting a `hostile_to_entities` entity.
+- *`villager_profession` - Villager profession that opens this shop when a player interacts with it. Overrides the villager's default interaction.
+- *`entity` - Entity that will open the Shop when a player right clicks it. Overrides the entitie's default interaction.
+- *`block_tag` - Block tag that will open the Shop when a player right clicks a block that has it. Overrides the block's default interaction.
+- *`stage_required` - **Requires KubeJs installed: ** the stage the player must have to show the shop in the shop list (using `/kjs stages add <player> stage_name
+- *`seasons_required` - **Requires Serene Seasons installed: ** the sub-seasons the shop will appear in the shop list
+- *`stage_override` - **Requires KubeJs installed: ** all other checks (stage, season) will be bypassed if a player has this stage.
+- `trades` - Array of trades. See below section for more details
 
 *This property is optional
 
