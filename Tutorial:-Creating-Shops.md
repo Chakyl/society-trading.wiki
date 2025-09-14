@@ -13,6 +13,8 @@ In the following example, we will be making a "Blacksmith" shop.
 # Defining the Shop
 <img width="665" height="410" alt="blacksmith shop screen" src="https://github.com/user-attachments/assets/9dd13477-db8a-4137-88cd-827c9871973b" />
 
+## Shop definition
+
 Before anything else, you must define the shop and its trades in the directory `society_trading\shops`. In this example we will be making a blacksmith shop, so the file should be named `blacksmith.json`.
 
 Inside of `blacksmith.json`, add the following:
@@ -27,6 +29,28 @@ Inside of `blacksmith.json`, add the following:
   "block": "#yourtag:opens_blacksmith",
   "stage_required": "blacksmith_unlocked",
   "seasons_required": ["late_spring", "late_summer", "late_autumn", "late_winter"],
+  "trades": []
+}
+
+```
+- `shop_id` - ID of the shop. This should match the file name and follow the same conventions as Minecraft IDs.
+- `name` - Shop name Component. It's best to use a translation key instead of just a string so others can make translations.
+- `texture` - The texture path that is shown on the left hand side of the shop
+- *`villager_profession` - Villager profession that opens this shop when a player interacts with it. Overrides the villager's default interaction.
+- *`entity` - Entity that will open the Shop when a player right clicks it. Overrides the entities' default interaction.
+- *`block_tag` - Block tag that will open the Shop when a player right clicks a block that has it. Overrides the block's default interaction.
+- *`stage_required` - **Requires KubeJs installed: ** the stage the player must have to show the shop in the shop list (using `/kjs stages add <player> stage_name`
+- *`seasons_required` - **Requires Serene Seasons installed: ** the sub-seasons the shop will appear in the shop list
+- *`stage_override` - **Requires KubeJs installed: ** all other checks (stage, season) will be bypassed if a player has this stage.
+- `trades` - Array of trades. See below section for more details
+
+*This property is optional
+## Trades
+
+The trades list defines what the player can buy or trade for in the shop. Like shops in the shop list, trades can be restricted based on KubeJs stages or Serene Seasons seasons. This example has fields for [Create Numismatics](https://www.curseforge.com/minecraft/mc-mods/numismatics) currency, but those fields are not required and that mod does not need to be installed to use Society Trading.
+
+```
+{
   "trades": [
     {
       "offer": {
@@ -107,22 +131,24 @@ Inside of `blacksmith.json`, add the following:
     }
   ]
 }
-
-
 ```
-
-- `shop_id` - ID of the shop. This should match the file name and follow the same conventions as Minecraft IDs.
-- `name` - Shop name Component. It's best to use a translation key instead of just a string so others can make translations.
+- `offer` - Item that the shop will give to the player
+  - `item` - Item id
+  -  `count`- Item count
+  - *`nbt` - Item NBT
+- `request` - Item that the player will give to the shop
+  - `item` - Item id
+  -  `count`- Item count
+  - *`nbt` - Item NBT
+- *`second_request` - Same field as above but 
 - `texture` - The texture path that is shown on the left hand side of the shop
 - *`villager_profession` - Villager profession that opens this shop when a player interacts with it. Overrides the villager's default interaction.
 - *`entity` - Entity that will open the Shop when a player right clicks it. Overrides the entitie's default interaction.
-- *`block_tag` - Block tag that will open the Shop when a player right clicks a block that has it. Overrides the block's default interaction.
-- *`stage_required` - **Requires KubeJs installed: ** the stage the player must have to show the shop in the shop list (using `/kjs stages add <player> stage_name
-- *`seasons_required` - **Requires Serene Seasons installed: ** the sub-seasons the shop will appear in the shop list
+- *`numismatics_cost` - **Requires Create Numismatics/Numismatics Utils installed: ** Amount that will be subtracted from a player's Create Numismatics balance. This trade should have a numismatic coin in its request in case the player has currency in hand.
+- *`stage_required` - **Requires KubeJs installed: ** the stage the player must have to show the shop in the trade list (using `/kjs stages add <player> stage_name`
+- *`seasons_required` - **Requires Serene Seasons installed: ** the sub-seasons the shop will appear in the trade list
 - *`stage_override` - **Requires KubeJs installed: ** all other checks (stage, season) will be bypassed if a player has this stage.
-- `trades` - Array of trades. See below section for more details
-
-*This property is optional
+- `trade_id` - ID of the trade. Currently not implemented but will become relevant in future updates.
 
 ## Lang
 A resource pack with a lang file is necessary for communicating information to the player. 
