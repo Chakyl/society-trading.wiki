@@ -45,6 +45,7 @@ Inside of `blacksmith.json`, add the following:
 - `trades` - Array of trades. See below section for more details
 
 *This property is optional
+
 ## Trades
 
 The trades list defines what the player can buy or trade for in the shop. Like shops in the shop list, trades can be restricted based on KubeJs stages or Serene Seasons seasons. This example has fields for [Create Numismatics](https://www.curseforge.com/minecraft/mc-mods/numismatics) currency, but those fields are not required and that mod does not need to be installed to use Society Trading.
@@ -150,6 +151,106 @@ The trades list defines what the player can buy or trade for in the shop. Like s
 - *`seasons_required` - **Requires Serene Seasons installed: ** the sub-seasons the shop will appear in the trade list
 - *`stage_override` - **Requires KubeJs installed: ** all other checks (stage, season) will be bypassed if a player has this stage.
 - `trade_id` - ID of the trade. Currently not implemented but will become relevant in future updates.
+
+*This property is optional
+
+
+<details>
+  <summary>Full `blacksmith.json</summary>
+  
+  ```
+{
+  "shop_id": "blacksmith",
+  "name": "shop.society_trading.blacksmith",
+  "texture": "minecraft:textures/block/smithing_table_side",
+  "villager_profession": "toolsmith",
+  "entity": "minecraft:cow",
+  "block": "#yourtag:opens_blacksmith",
+  "stage_required": "blacksmith_unlocked",
+  "seasons_required": ["late_spring", "late_summer", "late_autumn", "late_winter"],
+  "trades": [
+    {
+      "offer": {
+        "item": "minecraft:coal",
+        "count": 1
+      },
+      "request": {
+        "item": "minecraft:emerald",
+        "count": 1
+      },
+      "trade_id": "blacksmith_coal_for_emerald"
+    },
+    {
+      "offer": {
+        "item": "minecraft:copper_ingot",
+        "count": 1
+      },
+      "request": {
+        "item": "numismatics:sprocket",
+        "count": 1
+      },
+      "numismatics_cost": 16,
+      "trade_id": "blacksmith_copper_ingot_for_sprocket"
+    },
+    {
+      "offer": {
+        "item": "minecraft:iron_ingot",
+        "count": 1
+      },
+      "request": {
+        "item": "numismatics:cog",
+        "count": 1
+      },
+      "numismatics_cost": 64,
+      "trade_id": "blacksmith_iron_ingot_for_cog"
+    },
+    {
+      "offer": {
+        "item": "minecraft:gold_ingot",
+        "count": 1
+      },
+      "request": {
+        "item": "numismatics:cog",
+        "count": 4
+      },
+      "seasons_required": ["late_winter"],
+      "numismatics_cost": 256,
+      "trade_id": "blacksmith_gold_ingot_for_cog"
+    },
+    {
+      "offer": {
+        "item": "minecraft:redstone",
+        "count": 1
+      },
+      "request": {
+        "item": "numismatics:sprocket",
+        "count": 1
+      },
+      "stage_required": "blacksmith_redstone",
+      "numismatics_cost": 16,
+      "trade_id": "blacksmith_redstone_for_sprocket"
+    },
+    {
+      "offer": {
+        "item": "minecraft:netherite_upgrade_smithing_template",
+        "count": 1
+      },
+      "request": {
+        "item": "numismatics:sun",
+        "count": 22
+      },
+      "second_request": {
+        "item": "minecraft:diamond",
+        "count": 9
+      },
+      "numismatics_cost": 99112,
+      "trade_id": "blacksmith_netherite_upgrade_smithing_template_for_sun_diamond"
+    }
+  ]
+}
+  ```
+  
+</details>
 
 ## Lang
 A resource pack with a lang file is necessary for communicating information to the player. 
