@@ -11,7 +11,7 @@ Before you ready the rest of this tutorial, you should have a basic understand o
 In the following example, we will be making a "Blacksmith" shop.
 
 # Defining the Shop
-<img width="1329" height="821" alt="image" src="https://github.com/user-attachments/assets/9dd13477-db8a-4137-88cd-827c9871973b" />
+<img width="665" height="410" alt="blacksmith shop screen" src="https://github.com/user-attachments/assets/9dd13477-db8a-4137-88cd-827c9871973b" />
 
 Before anything else, you must define the shop and its trades in the directory `society_trading\shops`. In this example we will be making a blacksmith shop, so the file should be named `blacksmith.json`.
 
