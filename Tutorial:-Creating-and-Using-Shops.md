@@ -8,9 +8,17 @@ Before you ready the rest of this tutorial, you should have a basic understand o
   - Guided tutorial: https://minecraft.wiki/w/Tutorial:Creating_a_resource_pack
 - If you're making a ton of custom shops, a datagen system will make writing the json less tedious.
 
-In the following example, we will be making a "Blacksmith" shop.
+# Defining a Shop Selector
+<img width="553" height="511" alt="image" src="https://github.com/user-attachments/assets/a7d246d8-b2b2-4409-bc44-2711e9a5c8fa" />
+
+The shop selector screen is a list of all the available shops a player can trade from. Shops can be hidden from this screen or locked by a condition in the shop definitions you will learn to create below.
+
+The blocks that can open this screen on right click are defined using the tag `#society_trading:opens_shop_selector`. If no blocks are defined in this tag, this screen will not be available to the player.
 
 # Defining the Shop
+
+In the following example, we will be making a "Blacksmith" shop.
+
 <img width="665" height="410" alt="blacksmith shop screen" src="https://github.com/user-attachments/assets/9dd13477-db8a-4137-88cd-827c9871973b" />
 
 ## Shop definition
