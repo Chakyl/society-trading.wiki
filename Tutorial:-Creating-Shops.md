@@ -51,6 +51,7 @@ The trades list defines what the player can buy or trade for in the shop. Like s
 
 ```
 {
+  ...shop data from above
   "trades": [
     {
       "offer": {
