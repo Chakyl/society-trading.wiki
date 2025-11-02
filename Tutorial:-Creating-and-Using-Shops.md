@@ -34,7 +34,7 @@ Inside of `blacksmith.json`, add the following:
   "texture": "minecraft:textures/block/smithing_table_side",
   "villager_profession": "toolsmith",
   "entity": "minecraft:cow",
-  "block": "#yourtag:opens_blacksmith",
+  "block_tag": "#yourtag:opens_blacksmith",
   "hidden_from_selector": true,
   "stage_required": "blacksmith_unlocked",
   "seasons_required": ["late_spring", "late_summer", "late_autumn", "late_winter"],
