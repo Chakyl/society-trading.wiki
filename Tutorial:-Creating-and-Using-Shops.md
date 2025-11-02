@@ -34,7 +34,7 @@ Inside of `blacksmith.json`, add the following:
   "texture": "minecraft:textures/block/smithing_table_side",
   "villager_profession": "toolsmith",
   "entity": "minecraft:cow",
-  "block_tag": "#yourtag:opens_blacksmith",
+  "block_tag": "yourtag:opens_blacksmith",
   "hidden_from_selector": true,
   "stage_required": "blacksmith_unlocked",
   "seasons_required": ["late_spring", "late_summer", "late_autumn", "late_winter"],
@@ -42,16 +42,16 @@ Inside of `blacksmith.json`, add the following:
 }
 
 ```
-- `shop_id` - ID of the shop. This should match the file name and follow the same conventions as Minecraft IDs.
+- `shop_id` - ID of the shop. **This should match the file name and follow the same conventions as Minecraft IDs.**
 - `name` - Shop name Component. It's best to use a translation key instead of just a string so others can make translations.
 - `texture` - The texture path that is shown on the left hand side of the shop
 - *`villager_profession` - Villager profession that opens this shop when a player interacts with it. Overrides the villager's default interaction.
 - *`entity` - Entity that will open the Shop when a player right clicks it. Overrides the entities' default interaction.
 - *`block_tag` - Block tag that will open the Shop when a player right clicks a block that has it. Overrides the block's default interaction.
 - *`hidden_from_selector` - Whether the shop will be hidden from the Shop Selector or not
-- *`stage_required` - **Requires KubeJs installed: ** the stage the player must have to show the shop in the shop list (using `/kjs stages add <player> stage_name`
-- *`seasons_required` - **Requires Serene Seasons installed: ** the sub-seasons the shop will appear in the shop list
-- *`stage_override` - **Requires KubeJs installed: ** all other checks (stage, season) will be bypassed if a player has this stage.
+- *`stage_required` - **Requires KubeJs installed:** the stage the player must have to show the shop in the shop list (using `/kjs stages add <player> stage_name`
+- *`seasons_required` - **Requires Serene Seasons installed:** the sub-seasons the shop will appear in the shop list
+- *`stage_override` - **Requires KubeJs installed:** all other checks (stage, season) will be bypassed if a player has this stage.
 - `trades` - Array of trades. See below section for more details
 
 *This property is optional
@@ -156,10 +156,10 @@ The trades list defines what the player can buy or trade for in the shop. Like s
 - `texture` - The texture path that is shown on the left hand side of the shop
 - *`villager_profession` - Villager profession that opens this shop when a player interacts with it. Overrides the villager's default interaction.
 - *`entity` - Entity that will open the Shop when a player right clicks it. Overrides the entitie's default interaction.
-- *`numismatics_cost` - **Requires Create Numismatics/Numismatics Utils installed: ** Amount that will be subtracted from a player's Create Numismatics balance. This trade should have a numismatic coin in its request in case the player has currency in hand.
-- *`stage_required` - **Requires KubeJs installed: ** the stage the player must have to show the shop in the trade list (using `/kjs stages add <player> stage_name`
-- *`seasons_required` - **Requires Serene Seasons installed: ** the sub-seasons the shop will appear in the trade list
-- *`stage_override` - **Requires KubeJs installed: ** all other checks (stage, season) will be bypassed if a player has this stage.
+- *`numismatics_cost` - **Requires Create Numismatics/Numismatics Utils installed:** Amount that will be subtracted from a player's Create Numismatics balance. This trade should have a numismatic coin in its request in case the player has currency in hand.
+- *`stage_required` - **Requires KubeJs installed:** the stage the player must have to show the shop in the trade list (using `/kjs stages add <player> stage_name`
+- *`seasons_required` - **Requires Serene Seasons installed:** the sub-seasons the shop will appear in the trade list
+- *`stage_override` - **Requires KubeJs installed:** all other checks (stage, season) will be bypassed if a player has this stage.
 - `trade_id` - ID of the trade. Currently not implemented but will become relevant in future updates.
 
 *This property is optional
