@@ -34,11 +34,14 @@ Inside of `blacksmith.json`, add the following:
   "texture": "minecraft:textures/block/smithing_table_side",
   "villager_profession": "toolsmith",
   "entity": "minecraft:cow",
+  "entity_data": "Variant:0"
   "block_tag": "yourtag:opens_blacksmith",
   "hidden_from_selector": true,
+  "selector_weight": -20,
   "stage_required": "blacksmith_unlocked",
   "seasons_required": ["late_spring", "late_summer", "late_autumn", "late_winter"],
-  "trades": []
+  "trades": [],
+  "random_sets ": []
 }
 
 ```
@@ -47,13 +50,15 @@ Inside of `blacksmith.json`, add the following:
 - `texture` - The texture path that is shown on the left hand side of the shop
 - *`villager_profession` - Villager profession that opens this shop when a player interacts with it. Overrides the villager's default interaction.
 - *`entity` - Entity that will open the Shop when a player right clicks it. Overrides the entities' default interaction.
+- *`entity_data` - String of nbt data that must exist on the passed `entity`.
 - *`block_tag` - Block tag that will open the Shop when a player right clicks a block that has it. Overrides the block's default interaction.
 - *`hidden_from_selector` - Whether the shop will be hidden from the Shop Selector or not
+- *`selector_weight` - The position of the shop on the Shop Selector list relative to all other weights (Lower weights have priority). Defaults to 1.
 - *`stage_required` - **Requires KubeJs installed:** the stage the player must have to show the shop in the shop list (using `/kjs stages add <player> stage_name`
 - *`seasons_required` - **Requires Serene Seasons installed:** the sub-seasons the shop will appear in the shop list
 - *`stage_override` - **Requires KubeJs installed:** all other checks (stage, season) will be bypassed if a player has this stage.
 - `trades` - Array of trades. See below section for more details
-
+- *`random_sets` - Array of randomly rolled trade sets. See below section for more details
 *This property is optional
 
 ## Trades
