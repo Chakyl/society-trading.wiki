@@ -266,6 +266,7 @@ The trades list defines what the player can buy or trade for in the shop. Like s
 ```
   
 </details>
+
 ## Random Sets (Optional)
 Random sets are lists of trades that are rolled depending on a `style`. You can pass any number of them to `random_sets`. They always appear before the static `trades.
 
