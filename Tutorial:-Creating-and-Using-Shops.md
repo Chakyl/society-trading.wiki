@@ -278,7 +278,7 @@ Random sets are lists of trades that are rolled depending on a `style`. You can 
   "random_sets": [
     {
       "random_style": "per_day",
-      "rolled_count": 10,
+      "rolled_count": 1,
       "trades": [
         {
           "offer": {
