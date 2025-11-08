@@ -263,9 +263,105 @@ The trades list defines what the player can buy or trade for in the shop. Like s
     }
   ]
 }
-  ```
+```
   
 </details>
+## Random Sets (Optional)
+Random sets are lists of trades that are rolled depending on a `style`. You can pass any number of them to `random_sets`. They always appear before the static `trades.
+
+```
+{
+  "shop_id": "blacksmith",
+  ...
+  "trades": [...],
+  "random_sets": [
+    {
+      "random_style": "per_day",
+      "rolled_count": 10,
+      "trades": [
+        {
+          "offer": {
+            "item": "minecraft:emerald",
+            "count": 1
+          },
+          "request": {
+            "item": "minecraft:cobblestone",
+            "count": 1
+          }
+        },
+        {
+          "offer": {
+            "item": "minecraft:emerald",
+            "count": 1
+          },
+          "request": {
+            "item": "minecraft:sand",
+            "count": 1
+          }
+        },
+        {
+          "offer": {
+            "item": "minecraft:emerald",
+            "count": 1
+          },
+          "request": {
+            "item": "minecraft:moss_block",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "seasons_required": ["late_spring", "late_summer", "late_autumn", "late_winter"],
+      "stage_required": "yeet",
+      "random_style": "per_player",
+      "rolled_count": 2,
+      "trades": [
+        {
+          "offer": {
+            "item": "minecraft:emerald",
+            "count": 1
+          },
+          "request": {
+            "item": "minecraft:bread",
+            "count": 1
+          }
+        },
+        {
+          "offer": {
+            "item": "minecraft:emerald",
+            "count": 1
+          },
+          "request": {
+            "item": "minecraft:potato",
+            "count": 1
+          }
+        },
+        {
+          "offer": {
+            "item": "minecraft:emerald",
+            "count": 1
+          },
+          "request": {
+            "item": "minecraft:beetroot",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+- `rolled_count` - Amount of trades that will be shown from the set. **This shouldn't exceed the amount of trades there are!**
+- *`random_style`  How the randomization is seeded. Possible values:
+  - `"per_day"` - Randomized every Minecraft day (starting at 6am). This means every world will have the same random rolls.
+  - `"per_player"` - Randomized per player and cannot be re-rolled.
+  - `"per_entity"` - Randomized based on the `entity`'s uuid that opens the shop screen (e.g, Wandering Traders)
+  - `"default"` - Randomized every time the shop opens. Best used when shop access is very limited (so players can't just exit -> re-open to get what they want)
+- *`stage_required` - **Requires KubeJs installed:** the stage the player must have to show the set in the trade list (using `/kjs stages add <player> stage_name`
+- *`seasons_required` - **Requires Serene Seasons installed:** the sub-seasons the set will appear in the trade list
+- *`stage_override` - **Requires KubeJs installed:** all other checks (stage, season) will be bypassed if a player has this stage.
+- `trades` - Array of trades. See above section for more details
 
 ## Lang
 A resource pack with a lang file is necessary for communicating information to the player. 
