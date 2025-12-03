@@ -34,7 +34,7 @@ Inside of `blacksmith.json`, add the following:
   "texture": "minecraft:textures/block/smithing_table_side",
   "villager_profession": "toolsmith",
   "entity": "minecraft:cow",
-  "entity_data": "Variant:0"
+  "entity_data": "Variant:0",
   "block_tag": "yourtag:opens_blacksmith",
   "hidden_from_selector": true,
   "selector_weight": -20,
