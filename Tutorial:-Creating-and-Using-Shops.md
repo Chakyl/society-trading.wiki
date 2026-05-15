@@ -369,6 +369,24 @@ Random sets are lists of trades that are rolled depending on a `random_style`. Y
 - *`stage_override` - **Requires KubeJs installed:** all other checks (stage, season) will be bypassed if a player has this stage.
 - `trades` - Array of trades. See above section for more details
 
+## Custom Selector definition
+
+Custom Selectors can be registered like shops in the `society_trading\selectors` directory. They can be opened via the `openselector` command. In this example, this selector can be opened using `/openselector @p fun`
+
+Inside of `fun.json`, add the following:
+
+```
+{
+  "selector_id": "fun",
+  "name": "Fun Selector!",
+  "shop_ids": ["banker", "building_shop"]
+}
+
+```
+- `selector_id` - ID of the selector. **This should match the file name and follow the same conventions as Minecraft IDs.**
+- `name` - Selector name Component. It's best to use a translation key instead of just a string so others can make translations.
+- `shop_ids` - array of registered `shop_ids`
+
 ## Lang
 A resource pack with a lang file is necessary for communicating information to the player. 
 If you're using a translation key for the `name` you'll need to specify those as well:
