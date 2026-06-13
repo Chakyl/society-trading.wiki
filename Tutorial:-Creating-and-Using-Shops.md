@@ -48,7 +48,7 @@ Inside of `blacksmith.json`, add the following:
 ```
 - `shop_id` - ID of the shop. **This should match the file name and follow the same conventions as Minecraft IDs.**
 - `name` - Shop name Component. It's best to use a translation key instead of just a string so others can make translations.
-- `display_type` - Display variant of shop screen. When set to `image`, the shop will support trades with an `image` set.
+- `display_type` (`thin`, `image`, or `default`) - Display variant of shop screen. When set to `image`, the shop will support trades with an `image` set. View these [here](https://github.com/Chakyl/society-trading/wiki/Display-Types).
 - `texture` - The texture path that is shown on the left hand side of the shop
 - *`villager_profession` - Villager profession that opens this shop when a player interacts with it. Overrides the villager's default interaction.
 - *`entity` - Entity that will open the Shop when a player right clicks it. Overrides the entities' default interaction.
